@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>樂齡學習歷程與家庭連結平台|原型</title>
+<meta name="claude:search" content="樂齡學習歷程與家庭連結平台的可點擊原型,含長者端、家庭端、據點端三個視角。示範課表報名、到班簽到與安心通知、學習相簿、作業、三層授權、家庭週報、代間活動與據點儀表板。介面為大字溫暖色調,類似長照或家庭聯絡簿 App。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf6ee;--card:#fff;--ink:#2b2a27;--mute:#6f6a60;--line:#eadfce;--g:#0f6b52;--g2:#d9f0e7;--o:#b5471f;--o2:#fbe1d3;--p:#4a3fa8;--p2:#e4e1f8;--ok:#2f7d4f;--warn:#b3261e;--a:var(--g);--a2:var(--g2);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1916;--card:#282521;--ink:#f3ece0;--mute:#b3aa9a;--line:#403a30;--g:#5fd0a8;--g2:#17372d;--o:#f09a73;--o2:#43271a;--p:#a99dff;--p2:#2c2850;--ok:#6fd19a;--warn:#ff8a80}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+body.family{--a:var(--o);--a2:var(--o2)}body.staff{--a:var(--p);--a2:var(--p2)}
+.app{max-width:600px;margin:0 auto;padding:14px 14px 96px}
+h1{font-size:20px;margin:0}h2{font-size:18px;margin:18px 0 8px}
+.sub{color:var(--mute);font-size:14px}
+.seg{display:flex;background:var(--a2);border-radius:14px;padding:4px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-weight:700;padding:9px 2px;border-radius:11px;cursor:pointer;font-size:15px}
+.seg button.on{background:var(--a);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.big{width:100%;border:0;border-radius:16px;padding:16px;font:inherit;font-size:20px;font-weight:700;cursor:pointer;background:var(--a);color:var(--bg)}
+.big.done{background:var(--a2);color:var(--a)}
+.btn{border:2px solid var(--a);background:none;color:var(--a);font:inherit;font-weight:700;border-radius:11px;padding:6px 12px;cursor:pointer;font-size:15px}
+.btn.on{background:var(--a);color:var(--bg)}.btn.red{border-color:var(--warn);color:var(--warn)}
+.tag{font-size:12px;background:var(--a2);color:var(--a);border-radius:8px;padding:1px 8px;margin-left:6px}
+.note{background:var(--a2);border-radius:12px;padding:10px 12px;font-size:15px;margin-bottom:10px}
+.ph{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ph .card{text-align:center;margin:0}.ph .e{font-size:48px}
+.sw{position:relative;width:52px;height:30px;border-radius:15px;background:var(--line);border:0;cursor:pointer;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--a)}.sw.on:after{left:25px}
+.feed{list-style:none;margin:0;padding:0}.feed li{padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}.feed li:last-child{border:0}.feed small{color:var(--mute);min-width:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid var(--a);background:var(--card);color:var(--ink);border-radius:20px;padding:8px 14px;font:inherit;font-size:20px;cursor:pointer}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:var(--a)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav div{display:flex;max-width:600px;margin:0 auto}
+.nav button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:13px;padding:8px 0;cursor:pointer}.nav b{display:block;font-size:22px}.nav .on{color:var(--a);font-weight:700}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:22px;font-size:15px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}.toast.show{opacity:1}
+input{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.btn.s{padding:3px 10px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+<h1>🌿 樂齡學習歷程與家庭連結平台</h1>
+<div class="sub">讓每堂課都留下紀錄,讓家人在長輩同意下看見、回應與參與</div>
+<div class="seg" id="seg"></div>
+<div id="main"></div>
+</div>
+<div class="nav"><div id="nav"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+const MB=['女兒','兒子','老伴'];
+const S={role:'elder',tab:0,consent:false,who:'女兒',em:'女兒',perm:{},enrolled:['手作課'],
+ r:{'王奶奶':'未到','李爺爺':'已到班','陳奶奶':'已到班'},ab:{'王奶奶':1,'李爺爺':0,'陳奶奶':2},
+ photos:[],hwOn:false,hwDone:null,grade:'',read:null,pause:false,note:'',mood:'',pic:false,
+ fb:[],views:[],notices:[],ev:false,join:{},leave:null,mat:false};
+MB.forEach(m=>S.perm[m]={safety:true,learn:false,work:false});
+const COURSES=[['手作課','週二 09:30','201 教室'],['智慧手機入門','週三 10:30','電腦教室'],['養生太極','週四 13:30','活動廣場'],['樂齡合唱團','週五 15:00','禮堂']];
+const EMO=['🪴','✂️','🎨','🌱'];
+const now=()=>new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('show'),2400)};
+const sw=(on,a)=>`<button class="sw ${on?'on':''}" data-a="${a}" aria-pressed="${on}"></button>`;
+const chips=(arr,cur,a)=>`<div class="chips2">${arr.map(x=>`<button class="btn s ${cur===x?'on':''}" data-a="${a}:${x}">${x}</button>`).join('')}</div>`;
+const TABS={elder:[['📚','課表'],['✏️','學習'],['🖼️','相簿'],['🔐','授權']],family:[['🛡️','安心'],['📰','週報'],['🖼️','作品'],['💬','互動']],staff:[['📋','點名'],['📤','發布'],['📊','儀表板']]};
+const ROLES={elder:'👵 長者端',family:'👨‍👩‍👧 家庭端',staff:'🧑‍🏫 據點端'};
+const view=w=>{if(!S.views.some(v=>v.w===w&&v.m===S.who))S.views.unshift({t:now(),w,m:S.who})};
+const hwRate=()=>Math.round(((S.hwDone?1:0)+2)/3*100);
+function att(s,auto){S.r['王奶奶']=s;if(s=='缺席')S.ab['王奶奶']++;
+ const m={'已到班':'王奶奶已到班','已下課':'王奶奶已下課','缺席':(auto?'開課後 30 分鐘仍未到班,系統已自動判定缺席':'王奶奶今天未到班'),'請假':'王奶奶今日請假(家屬代請:'+(S.leave||'')+')'}[s];
+ S.notices.unshift({t:now(),m,bad:s=='缺席'})}
+
+function elder(){const t=S.tab;
+ if(t==0)return `<h2>本週課表</h2>`+COURSES.map(c=>`<div class="card row"><div><b>${c[0]}</b><div class="sub">${c[1]}|${c[2]}</div></div><button class="btn ${S.enrolled.includes(c[0])?'on':''}" data-a="enr:${c[0]}">${S.enrolled.includes(c[0])?'✓ 我的課表':'加入'}</button></div>`).join('')+`<div class="note">🔔 課前提醒:明天(週二)有「手作課」,記得帶圍裙。</div><button class="big ${S.r['王奶奶']!='未到'?'done':''}" data-a="scan">${S.r['王奶奶']=='未到'?'📷 現場掃碼簽到':'✅ 已簽到:'+S.r['王奶奶']}</button><div class="sub" style="margin-top:6px">開課後 30 分鐘未簽到,系統會自動通知家人。</div>`;
+ if(t==1)return `<h2>老師的作業</h2>`+(S.hwOn?`<div class="card"><b>拍一張家裡的植物</b><span class="tag">週五 18:00 截止</span>${S.hwDone?`<p>✅ 已用「${S.hwDone}」繳交</p>`:`<div class="row" style="margin-top:8px"><button class="btn" data-a="hw:拍照">📷 拍照</button><button class="btn" data-a="hw:語音">🎤 語音</button><button class="btn" data-a="hw:文字">⌨️ 文字</button></div>`}${S.grade?`<div class="note" style="margin:8px 0 0">🧑‍🏫 老師批改:${S.grade}<div class="sub">只有您看得到</div></div>`:''}</div>${!S.hwDone?`<div class="note">🔔 截止前 3 小時:「王奶奶,作業再 3 小時就截止囉,拍一張就好,您可以的 🌱」<br>🔔 逾期後一天:「昨天的作業還在等您,今天補交也歡迎,老師很想看看您的植物。」</div>`:''}`:`<div class="card sub">目前沒有作業 🎉</div>`)+
+ `<h2>每日微學習</h2><div class="card"><b>🌱 多肉植物不用天天澆水</b><p class="sub">摸到土壤乾了、葉片微微變軟再澆,一週一次就夠。(300 字內)</p><div class="row">${S.pause?'<span class="sub">已暫停推送</span>':`<button class="btn ${S.read?'on':''}" data-a="read">${S.read?'✓ 讀完了 '+S.read:'讀完了'}</button>`}<span class="sub">暫停 ${sw(S.pause,'pause')}</span></div></div>
+ <h2>今天的心得</h2><div class="card">${chips(['好玩','有點難','想再上'],S.mood,'mood')}<input id="nt" placeholder="也可以打字寫一句…" value="${S.note}"><div class="row" style="margin-top:8px"><button class="btn ${S.pic?'on':''}" data-a="pic">${S.pic?'📷 已附照片':'📷 拍照'}</button><button class="btn" data-a="note">存入家庭週報</button></div></div>
+ <h2>家人的回應</h2>`+(S.fb.filter(f=>!f.h).map(f=>`<div class="card row"><span style="font-size:26px">${f.e}</span><span class="sub">${f.t} ${f.who}</span><button class="btn s" data-a="hidefb:${f.i}">隱藏</button></div>`).join('')||'<div class="card sub">還沒有回應。家人只能傳貼圖與短句,且只有您看得到。</div>');
+ if(t==2)return `<h2>我的學習相簿</h2>`+(S.photos.filter(p=>!p.hide).map(p=>`<div class="card"><div class="row"><span style="font-size:40px">${p.e}</span><span class="sub">${p.t} 手作課</span><button class="btn s red" data-a="hide:${p.i}">隱藏</button></div><div class="sub">開放給:</div><div class="chips2">${MB.map(m=>`<button class="btn s ${p.share.includes(m)?'on':''}" data-a="sh:${p.i}:${m}">${m}</button>`).join('')}</div></div>`).join('')||`<div class="card sub">老師還沒上傳照片。請到「據點端」上傳一張。</div>`)+`<div class="note">季度成果集可輸出電子版或印刷版(原型未實作)。</div>`;
+ return `<h2>授權給誰?</h2>${chips(MB,S.em,'em')}`+[['safety','🛡️ 安全層','到班、下課、缺席通知|入班時簽同意,預設開啟'],['learn','📈 學習層','課程、出席、家庭週報|逐項開放'],['work','🖼️ 作品層','相簿照片、生命故事|逐張開放']].map(x=>`<div class="card row"><div><b>${x[1]}</b><div class="sub">${x[2].split('|').join('<br>')}</div></div>${sw(S.perm[S.em][x[0]],'pm:'+x[0])}</div>`).join('')+`<div class="note">關閉後,${S.em}先前看過的內容也會一併收回,無法再看。</div><h2>誰看過什麼</h2><div class="card"><ul class="feed">${S.views.map(v=>`<li><small>${v.t}</small><span>${v.m}查看了「${v.w}」</span></li>`).join('')||'<li class="sub">還沒有人查看</li>'}</ul><div class="row"><span class="sub">紀錄只留存一個月</span><button class="btn s red" data-a="clr">清除紀錄</button></div></div>`}
+
+function family(){const t=S.tab,P=S.perm[S.who],w=S.who;
+ const lock=n=>`<div class="card">🔒 長輩目前未對您開放「${n}」。<div class="sub">這是長輩的決定,可以找機會親口問問她 😊</div></div>`;
+ let h=`<div class="sub">目前登入的家人:</div>${chips(MB,S.who,'who')}`;
+ if(t==0){if(!P.safety)return h+lock('到班與下課通知');
+  return h+`<div class="card"><b>${S.r['王奶奶']=='未到'?'媽媽還沒到學習中心':'媽媽目前:'+S.r['王奶奶']}</b></div>`+(S.r['王奶奶']=='未到'?(S.leave?`<div class="card">📝 已代請假:${S.leave}</div>`:`<div class="card"><b>家屬代請假</b><input id="lr" placeholder="請說明原因,例如:回診、家中有事" style="margin:8px 0"><button class="btn" data-a="leave">送出請假</button></div>`):'')+`<h2>安心通知</h2><div class="card"><ul class="feed">${S.notices.map(n=>`<li><small>${n.t}</small><span style="${n.bad?'color:var(--warn);font-weight:700':''}">${n.m}</span></li>`).join('')||'<li class="sub">今天還沒有通知</li>'}</ul></div>`}
+ if(t==1){if(!P.learn)return h+lock('家庭週報');view('家庭週報');const n=S.r['王奶奶']!='未到'?1:0;
+  return h+`<h2>本週家庭週報</h2><div class="card"><p>📅 出席:本週 ${3+n} 堂</p><p>📚 課程:${S.enrolled.join('、')||'—'}</p><p>✏️ 本班作業繳交率:${hwRate()}%</p><p>💬 媽媽的心得:${S.mood||'—'}${S.note?'「'+S.note+'」':''}${S.pic?' 📷':''}</p></div><div class="sub">作業繳交率僅供參考,不會另外發通知。</div>`}
+ if(t==2){if(!P.work)return h+lock('作品(相簿與生命故事)');const ps=S.photos.filter(p=>p.share.includes(w)&&!p.hide);if(ps.length)view('相簿照片');
+  return h+`<h2>媽媽開放給您的作品</h2>`+(ps.length?`<div class="ph">${ps.map(p=>`<div class="card"><div class="e">${p.e}</div><div class="sub">${p.t} 手作課</div></div>`).join('')}</div>`:'<div class="card sub">媽媽還沒挑選要開放給您的照片。</div>')+`<div class="sub" style="margin-top:6px">老師的批改只有長輩本人看得到。</div>`}
+ return h+`<h2>回應媽媽(貼圖與短句)</h2><div class="chips">${['👍','❤️','👏','🌱','辛苦了','好棒'].map(e=>`<button data-a="fb:${e}">${e}</button>`).join('')}</div><div class="sub" style="margin-top:6px">只有媽媽看得到,不會變成催促或比較。</div><h2>本週家庭任務卡</h2><div class="note">💡 問問媽媽:「今天手作課做了什麼?最有趣的是哪一個?」</div><h2>每月代間活動</h2>`+(S.ev?`<div class="card row"><div><b>聖誕花圈代間手作</b><div class="sub">12/21 週日 14:00</div></div><button class="btn ${S.join[w]?'on':''}" data-a="join">${S.join[w]?'✓ 已報名':'報名'}</button></div>`:'<div class="card sub">據點尚未發布本月活動。</div>')}
+
+function staff(){const t=S.tab,R=S.r;
+ if(t==0)return `<h2>手作課點名</h2><div class="note">每堂課只需「點名 + 一張照片」。</div>`+Object.keys(R).map(k=>`<div class="card"><div class="row"><b>${k}</b><span class="tag">${R[k]}</span></div><div class="sub">本月缺席 ${S.ab[k]} 次(系統自動計算)</div>${k=='王奶奶'?`<div class="row" style="margin-top:8px"><button class="btn s" data-a="at:已到班">到班</button><button class="btn s" data-a="at:已下課">下課</button><button class="btn s red" data-a="at:缺席">缺席</button></div>${S.leave?`<div class="sub">📝 家屬請假原因:${S.leave}</div>`:''}`:''}</div>`).join('')+`<button class="btn" data-a="auto">⏱ 模擬:開課後 30 分鐘</button><div class="sub" style="margin-top:6px">超過 30 分鐘未到且無請假,系統自動判定缺席並通知家屬與行政。</div>`;
+ if(t==1)return `<h2>課堂相簿</h2><button class="big" data-a="up">📷 上傳課堂照片</button><div class="sub" style="margin:6px 0">已上傳 ${S.photos.length} 張(入班同意書已涵蓋拍攝與上傳)。</div><h2>作業</h2><div class="card row"><span>拍一張家裡的植物</span><button class="btn ${S.hwOn?'on':''}" data-a="assign">${S.hwOn?'✓ 已派發':'派發'}</button></div>${S.hwDone?`<div class="card row"><span>王奶奶已繳交(${S.hwDone})</span><button class="btn ${S.grade?'on':''}" data-a="grade">${S.grade?'✓ 已批改':'批改'}</button></div>`:''}<h2>教材庫</h2><div class="card row"><div><b>多肉植物入門講義</b><div class="sub">${S.mat?'已通用於所有據點':'上傳後通用於講師任教的所有據點'}</div></div><button class="btn ${S.mat?'on':''}" data-a="mat">${S.mat?'✓ 已上傳':'上傳'}</button></div><h2>活動</h2><div class="card row"><span>聖誕花圈代間手作</span><button class="btn ${S.ev?'on':''}" data-a="pub">${S.ev?'✓ 已推播':'推播'}</button></div>`;
+ const at=Object.values(R).filter(x=>x=='已到班'||x=='已下課').length,pe=MB.filter(m=>S.perm[m].work).length,rp=new Set(S.fb.map(f=>f.who)).size;
+ const m=(n,v,d)=>`<div class="row"><span>${n}</span><b>${v}%</b></div><div class="bar"><i style="width:${v}%"></i></div><div class="sub" style="margin:-6px 0 8px">${d}</div>`;
+ return `<h2>本課數據</h2><div class="card">${m('出席率',Math.round(at/3*100),`${at} 實到 ÷ 3 應出席`)}${m('作業完成率',hwRate(),`已繳交 ÷ 老師指派`)}${m('家屬互動率',S.hwDone&&pe?Math.round(rp/pe*100):0,S.hwDone?`${rp} 位已回應 ÷ ${pe} 位應回應家屬`:'長輩上傳作業後開始計算')}</div><div class="card"><b>微學習</b><div class="sub">王奶奶讀完時間:${S.read||'尚未閱讀'}</div></div><div class="note">可輸出為計畫成果報告(原型未實作)。</div>`}
+
+function consent(){return `<div class="card"><h2 style="margin-top:0">📝 入班同意書</h2><p>下載本軟體即視為加入本據點。請閱讀並簽署:</p><p class="sub">1. 我同意課堂中被拍攝,照片由老師上傳。<br>2. 我同意「到班、下課、缺席」通知預設傳給家人,可隨時調整。<br>3. 其他內容由我逐項決定是否開放。</p><button class="big" data-a="sign">✍️ 我同意並簽署</button></div>`}
+function render(){
+ document.body.className=S.role;
+ $('#seg').innerHTML=Object.keys(ROLES).map(k=>`<button class="${S.role==k?'on':''}" data-a="role:${k}">${ROLES[k]}</button>`).join('');
+ $('#main').innerHTML=!S.consent&&S.role=='elder'?consent():({elder,family,staff})[S.role]();
+ $('#nav').innerHTML=TABS[S.role].map((x,i)=>`<button class="${S.tab==i?'on':''}" data-a="tab:${i}"><b>${x[0]}</b>${x[1]}</button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,v,v2]=b.dataset.a.split(':');
+ if(a=='role'){S.role=v;S.tab=0}else if(a=='tab')S.tab=+v;
+ else if(a=='sign'){S.consent=true;toast('已簽署同意書')}
+ else if(a=='enr'){const i=S.enrolled.indexOf(v);i<0?S.enrolled.push(v):S.enrolled.splice(i,1)}
+ else if(a=='scan'){if(S.r['王奶奶']=='未到'){att('已到班');toast('簽到成功,已通知有權限的家人')}}
+ else if(a=='at'){att(v);toast('已通知家屬')}
+ else if(a=='auto'){if(S.r['王奶奶']=='未到'){att(S.leave?'請假':'缺席',true);toast(S.leave?'已有請假,不計缺席':'系統判定缺席,已通知家屬與行政')}else toast('王奶奶已到班,無需判定')}
+ else if(a=='leave'){const x=$('#lr').value.trim();if(!x){toast('請先填寫原因');return}S.leave=x;toast('已送出,據點端看得到')}
+ else if(a=='who')S.who=v;else if(a=='em')S.em=v;
+ else if(a=='pm'){S.perm[S.em][v]=!S.perm[S.em][v]}
+ else if(a=='clr'){S.views=[];toast('已清除')}
+ else if(a=='up'){S.photos.unshift({i:Date.now(),e:EMO[S.photos.length%4],t:now(),share:[],hide:false});toast('已上傳,長輩可挑選開放對象')}
+ else if(a=='sh'){const p=S.photos.find(p=>p.i==v),k=p.share.indexOf(v2);k<0?p.share.push(v2):p.share.splice(k,1)}
+ else if(a=='hide'){S.photos.find(p=>p.i==v).hide=true}
+ else if(a=='assign'){S.hwOn=true;toast('作業已推送')}
+ else if(a=='grade'){S.grade='葉片拍得很清楚,構圖也很棒!';toast('批改已送給長輩')}
+ else if(a=='mat'){S.mat=true;toast('教材已同步至所有據點')}
+ else if(a=='hw'){S.hwDone=v;toast('作業已繳交')}
+ else if(a=='read'){S.read=now()}else if(a=='pause'){S.pause=!S.pause}
+ else if(a=='mood'){S.mood=v}else if(a=='pic'){S.pic=!S.pic}
+ else if(a=='note'){S.note=$('#nt').value.trim();toast('已存入家庭週報')}
+ else if(a=='fb'){S.fb.unshift({i:Date.now(),e:v,t:now(),h:false,who:S.who});toast('已傳給媽媽')}
+ else if(a=='hidefb'){S.fb.find(f=>f.i==v).h=true}
+ else if(a=='pub'){S.ev=true;toast('已推播給家屬')}
+ else if(a=='join'){S.join[S.who]=!S.join[S.who]}
+ render()});
+render();
+</script>
+</body>
+</html>
